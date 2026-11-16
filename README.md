@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  Walk into any brownfield AWS account. Scan it, map every dependency, and turn ClickOps into import-ready Terraform. 100% on your machine.
+  Walk into any brownfield AWS account. Scan it, map every dependency, and turn ClickOps into Terraform with import blocks. Free for one VPC; the whole account on Pro. 100% on your machine.
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@
   <a href="https://pypi.org/project/replimap/">
     <img src="https://img.shields.io/pypi/v/replimap?color=blue&label=PyPI" alt="PyPI" />
   </a>
-  <img src="https://img.shields.io/badge/python-3.10+-blue.svg" alt="Python 3.10+" />
+  <img src="https://img.shields.io/badge/python-3.11+-blue.svg" alt="Python 3.11+" />
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/license-BSL--1.1-green.svg" alt="License" />
   </a>
@@ -159,7 +159,7 @@ terraform/
 ├── ec2.tf / compute.tf / alb.tf
 ├── rds.tf / elasticache.tf / s3.tf / storage.tf / messaging.tf
 ├── providers.tf / versions.tf
-└── imports.tf        # import scaffold (Pro) — one block per resource
+└── imports.tf        # import scaffold — free for one VPC (--vpc), whole account on Pro
 ```
 
 **Why RepliMap's generation holds up on real accounts:**
@@ -643,6 +643,7 @@ drives the roadmap.
 - ✅ Terraform resource files — full account
 - ✅ IaC coverage summary (unmanaged counts)
 - ✅ Audit score + terminal summary
+- ✅ `imports.tf` for one VPC (`codify --vpc`)
 
 ### Pro ($29/mo)
 
@@ -651,24 +652,25 @@ drives the roadmap.
 - ✅ `imports.tf` — import scaffold for the whole account
 - ✅ Audit HTML report + SOC 2 evidence export
 - ✅ Full unmanaged-resource list + `coverage.json`
-- ✅ 7-day offline grace period · 48h email support
+- ✅ 7-day offline grace period · Email support, replies within 2 business days (NZ time)
 
 ### Team ($99/mo)
 
 - ✅ Everything in Pro
-- ✅ CI mode with blocking checks (`--fail-on` on `audit`)
+- ✅ CI mode with blocking checks (`--fail-on-high`, `--fail-on-score` on `audit`)
 - ✅ Trust Center report
 - ✅ 10 activated devices (Pro: 2)
-- ✅ 14-day offline grace period · 24h priority support
+- ✅ 14-day offline grace period · Priority email support, replies within 1 business day (NZ time)
 
-### Sovereign ($2,500/mo, contact sales)
+### Sovereign (from $2,500/mo, contact us)
 
 - ✅ Everything in Team — for regulated industries
 - ✅ Air-gapped activation by signed license file, issued on request · 30-day offline grace
 - ✅ Regional audit frameworks: APRA CPS 234, RBNZ BS11, NZISM
 - ✅ Unlimited activated devices
+- ✅ Support terms agreed in your contract
 
-[View full pricing →](https://www.replimap.com/#pricing)
+[View full pricing →](https://www.replimap.com/pricing)
 
 ---
 
