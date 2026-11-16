@@ -9,6 +9,41 @@ visible on [PyPI](https://pypi.org/project/replimap/#history).
 
 ---
 
+## [0.7.0] - 2026-11-16
+
+Minor version: `RepliMap.cost()` and `RepliMap.dr_readiness()` were removed from the Python API, and the MCP server now requires `--workspace`.
+
+Requires Python 3.11 or newer. Earlier releases declared Python 3.10 support but could not start on it (they import `datetime.UTC`); Python 3.10 reached end of life in October 2026.
+
+### Added
+- `codify --vpc <vpc-id>`: limit output to one VPC. On the free plan, `imports.tf` is written for a single-VPC run; the whole account still needs Pro.
+- Scans that could not read some resource types now say so in every command that scans (codify, audit, drift, residency, deps, graph, validate) and are cached as partial. Audit JSON gains `evaluated`, `unscored_types`, `partial_scan` and `failed_scanners`.
+- `REPLIMAP_NO_CREDENTIAL_CACHE=1` disables the MFA session credential cache.
+
+### Changed
+- Drift reports resources whose scanner failed as unscanned, not removed.
+- The graph cache is bound to the AWS account it was scanned from.
+- `codify --state-file` matches managed resources by normalized keys and stops with an error when the state file cannot be read.
+- `~/.replimap` and its subdirectories are created with owner-only permissions.
+- Checkov runs with `--skip-download` and Terraform subprocesses run with `CHECKPOINT_DISABLE=1`.
+- The MCP server is experimental, must be launched with `--workspace`, and keeps every path inside it.
+- `REPLIMAP_DEV_MODE` only works from a source checkout.
+- The first-run banner no longer appears for `--help`, `--version` or non-interactive runs.
+
+### Removed
+- `RepliMap.cost()`, `RepliMap.dr_readiness()` and their MCP tools, with the `replimap.cost` and `replimap.dr` packages.
+- About 8,900 lines of unused modules (alternate scanner stacks, patterns, extraction, migrations, unused templates).
+
+### Fixed
+- Script injection in generated HTML reports from scanned names and tags.
+- Plaintext secrets from Terraform state appearing in drift reports.
+- Unescaped resource ids in `imports.sh`, `imports.tf`, the audit renderer and remediation output.
+- The Python API's scan, graph and codify calls, and the MCP server start-up.
+- S3 buckets with the legacy `EU` location are no longer skipped; unreadable versioning is reported as unknown.
+- `config.toml` is no longer silently ignored on Python 3.10.
+- The CLI imports on Windows.
+- `license deactivate` releases the machine slot on the server.
+
 ## [0.6.1] - 2026-10-01
 
 ### Added
