@@ -9,6 +9,24 @@ visible on [PyPI](https://pypi.org/project/replimap/#history).
 
 ---
 
+## [0.10.0] - 2026-12-01
+
+Minor version: `codify` generates customer-managed IAM policies (42 resource types), and the scan role needs two more read-only actions, `iam:GetPolicyVersion` and `iam:ListPolicyTags` (see IAM_POLICY.md). Without them, customer-managed policies are reported as a partial scan and not generated.
+
+If you generated Terraform with 0.9.0 and it failed to load with "Extra characters after interpolation expression", regenerate with this release.
+
+Checked before release on a real AWS account, plan only: 3,185 import / 0 add / 0 destroy / 0 replace.
+
+### Added
+
+- `codify` now generates customer-managed IAM policies as imported `aws_iam_policy` resources (import id: the policy ARN), attached or not, with the default version's document kept exactly as AWS returns it. Non-default policy versions are not managed. An attachment to a generated policy now references it (`aws_iam_policy.<name>.arn`) instead of a hardcoded ARN; attachments to AWS-managed policies, or to policies not in the output, keep the ARN. If a policy's metadata or document cannot be read, that policy is not generated, the scan is marked partial and one warning names the missing action. Coverage and drift recognise the type in Terraform state. Upgrade note: the scan needs two new read-only actions, `iam:GetPolicyVersion` and `iam:ListPolicyTags` (see IAM_POLICY.md); scan roles created from the 0.9.0 IAM policy must add them, otherwise customer-managed policies are reported as a partial scan.
+
+### Fixed
+
+- `codify` escapes `${` and `%{` in every policy document it writes with `jsonencode()` (IAM, S3 bucket, SQS, SNS and KMS key policies), keys included, so IAM policy variables such as `${aws:username}` stay literal. Before, Terraform failed to load the generated files; this affected 0.9.0 inline role policies (`aws_iam_role_policy`) that use policy variables.
+- A failed read of part of a resource's configuration (throttling, missing permission) no longer makes `codify` reset that configuration to Terraform defaults: the scan is marked partial and the generated resource leaves the unread arguments unmanaged (`ignore_changes`). Covers load balancer attributes (deletion protection, idle timeout, access logs, HTTP/2, cross-zone), target group attributes (deregistration delay, stickiness, slow start, ...), KMS key rotation, DB parameter group parameters (also when a later page fails), private Route53 zone VPC associations, Secrets Manager replicas, and DynamoDB point-in-time recovery and TTL.
+- A resource that could not be read is now reported in the partial-scan summary instead of silently missing: denied S3 bucket policies, SQS queues, SNS topics, DynamoDB tables and KMS keys, ACM certificates, CloudFront distributions, and Route53 zones whose records could not be listed.
+
 ## [0.9.0] - 2026-12-01
 
 Minor version: `codify` now generates two more resource types, and the scan role needs one more read-only action, `iam:GetRolePolicy` (see IAM_POLICY.md). Scan roles created from the 0.8.0 policy must add it; without it, roles with inline policies are reported as a partial scan.
