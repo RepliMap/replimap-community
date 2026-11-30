@@ -439,7 +439,7 @@ rather than actionable. AWS-reserved `aws:` tags are never written to the
 generated Terraform.
 
 <details>
-<summary>View all 41 codified resource types (+ 12 graph-only)</summary>
+<summary>View all 42 codified resource types (+ 12 graph-only)</summary>
 
 | Category | Resources |
 |----------|-----------|
@@ -448,7 +448,7 @@ generated Terraform.
 | **Database** | RDS Instance, Aurora Cluster (+ Cluster Instance), DB Subnet Group, DB Parameter Group, ElastiCache Cluster, ElastiCache Subnet Group, DynamoDB Table |
 | **Storage** | S3 Bucket, S3 Bucket Policy, EBS Volume |
 | **Messaging & Monitoring** | SQS Queue, SNS Topic, CloudWatch Log Group, CloudWatch Metric Alarm |
-| **IAM** | IAM Role (+ managed policy attachments, inline role policies), IAM Instance Profile. Customer-managed policies themselves (`aws_iam_policy`) are not generated yet: attachments reference them by ARN |
+| **IAM** | IAM Role (+ managed policy attachments, inline role policies), customer-managed IAM Policy (default version), IAM Instance Profile |
 | **DNS, CDN & Certificates** | Route53 Hosted Zone, Route53 Record (incl. alias, weighted and latency records), ACM Certificate, CloudFront Distribution |
 | **Containers** (ECS / ECR) | ECS Cluster, ECR Repository; **graph only:** ECS Service, ECS Task Definition (environment variable values are never stored) |
 | **Serverless** | Lambda Event Source Mapping; **graph only:** Lambda Function (no code download; environment variable values are never stored) |
@@ -491,7 +491,7 @@ Understanding what RepliMap can and cannot do helps set correct expectations.
 
 ### 📊 Current Resource Coverage
 
-41 codified resource types plus 12 graph-only types, covering compute, database,
+42 codified resource types plus 12 graph-only types, covering compute, database,
 network, storage, IAM, messaging and monitoring, DNS/CDN/certificates, containers
 (ECS/ECR), serverless (Lambda, DynamoDB), secrets and encryption, and API Gateway.
 Not yet supported: EKS, EFS, CloudTrail, VPC Flow Logs. Lambda functions, ECS
