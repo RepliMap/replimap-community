@@ -9,6 +9,46 @@ visible on [PyPI](https://pypi.org/project/replimap/#history).
 
 ---
 
+## [0.8.0] - 2026-11-30
+
+Minor version: `replimap validate`, `RepliMap.validate()` and the MCP `replimap_validate` tool were removed, and the Python API and MCP server now apply the CLI's plan tiers.
+
+Checked before release on a real AWS account: a plan-only run of the generated Terraform showed 2,523 import / 0 add / 0 destroy / 0 replace.
+
+### Added
+
+- `replimap license refresh`: re-validates the cached license online after a subscription renewal and shows the new expiry.
+- When a paid license period has ended, every upgrade prompt and `replimap license status` now say so and point to `replimap license refresh`. Before, the CLI fell back to the free plan without saying why.
+- Python API results (codify, residency, deps, graph, audit) now include `partial` and `failed_scanners`; `scan()` gains `partial`.
+
+### Removed
+
+- `replimap validate`, `RepliMap.validate()` and the MCP `replimap_validate` tool. They crashed on every call in every release; the feature is removed rather than repaired.
+
+### Fixed
+
+- `replimap iam list-compute` and `for-resource` now log which account, region and scan time the cached scan came from (or that the account is unknown for legacy caches), since they read the cache offline.
+- `RepliMap.codify()` (and the MCP `replimap_codify` tool) now lists unscanned resource types in the generated README when the scan was partial, as the CLI does.
+- Drift no longer prints a secret from the Terraform state, or reports a resource as modified, when the scanned value is redacted inside a list or dict (for example CloudFront origin custom headers). Drift never prints user data values.
+- `drift-offline compare-scans` and `drift` show resource types whose scanner failed, or whose items were dropped, as unscanned instead of removed.
+- `audit --fail-on-high` / `--fail-on-score` exit 1 on a partial scan and name the failed scanners instead of printing "CI/CD PASSED".
+- `codify` shows a partial scan in its JSON output, the generated README, the completion panel and the coverage figures.
+- `codify` removes an `imports.tf` / `imports.sh` left by an earlier RepliMap run when the plan limit means imports are not written.
+- S3: a denied read of a bucket's encryption or public access block is recorded as unknown; audit no longer reports the bucket as unencrypted.
+- `RepliMap.audit()` and the MCP `replimap_audit` tool always failed; they now audit the loaded graph.
+- Scan caches saved by the Python API are bound to the AWS account, so one account's scan is not used for another under the same profile name.
+- A cached scan that is partial because single items were dropped names them instead of printing an empty "Failed scanners:" line.
+- `replimap upgrade` opened pages that do not exist; error help linked to a dead docs host.
+
+### Changed
+
+- The Python API and MCP server now apply the same plan tiers as the CLI. `RepliMap.deps()` and the `replimap_deps` MCP tool need Pro+ (as `replimap deps` always did) and refuse before scanning. `RepliMap.audit()` and `replimap_audit` still return all findings on the free plan but no longer write the report file there. In 0.7.0 both ran ungated.
+- `RepliMap.audit()` names its HTML report `audit_report.html` (it was `audit_report.json`). The `replimap_audit` MCP tool writes into a new `replimap-audit/<timestamp>/` directory inside the workspace instead of a temp directory outside it.
+
+### Documentation
+
+- README: a scheduled `drift` job for CI (GitHub Actions example with an OIDC read-only role), and setup for the experimental MCP server.
+
 ## [0.7.0] - 2026-11-16
 
 Minor version: `RepliMap.cost()` and `RepliMap.dr_readiness()` were removed from the Python API, and the MCP server now requires `--workspace`.

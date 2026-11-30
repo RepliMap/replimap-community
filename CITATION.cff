@@ -5,8 +5,8 @@ abstract: "A reverse-engineering engine that converts existing AWS infrastructur
 authors:
   - family-names: "Lu"
     given-names: "David"
-version: "0.7.0"
-date-released: "2026-11-16"
+version: "0.8.0"
+date-released: "2026-11-30"
 license: "BUSL-1.1"
 repository-code: "https://github.com/RepliMap/replimap-community"
 url: "https://replimap.com"
