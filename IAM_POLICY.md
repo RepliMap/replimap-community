@@ -52,6 +52,7 @@ RepliMap requires **read-only** access to scan your AWS resources. We never crea
                 "iam:ListInstanceProfilesForRole",
                 "iam:ListAttachedRolePolicies",
                 "iam:ListRolePolicies",
+                "iam:GetRolePolicy",
                 "iam:ListRoleTags",
                 "iam:ListInstanceProfileTags",
                 "iam:ListAccessKeys",

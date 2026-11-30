@@ -9,6 +9,26 @@ visible on [PyPI](https://pypi.org/project/replimap/#history).
 
 ---
 
+## [0.9.0] - 2026-12-01
+
+Minor version: `codify` now generates two more resource types, and the scan role needs one more read-only action, `iam:GetRolePolicy` (see IAM_POLICY.md). Scan roles created from the 0.8.0 policy must add it; without it, roles with inline policies are reported as a partial scan.
+
+Checked before release on a real AWS account, plan only: 2,989 import / 0 add / 0 destroy / 0 replace.
+
+### Added
+
+- `codify` now adopts an IAM role's permissions with the role: each attached managed policy becomes an imported `aws_iam_role_policy_attachment` and each inline policy an imported `aws_iam_role_policy` (policy document kept exactly as AWS returns it). Before, roles were imported without their permissions. Customer-managed policies themselves (`aws_iam_policy`) are not generated yet; attachments reference them by ARN. The scan needs one new read-only action, `iam:GetRolePolicy` (see IAM_POLICY.md); if some of a role's policies cannot be read, the scan is marked partial, the policies that could be read are still generated and one warning names the missing action. Coverage and drift recognise both types in Terraform state, including permissions held in `aws_iam_role` (`managed_policy_arns`, `inline_policy`) or `aws_iam_policy_attachment`. Policy documents are never redacted; codify warns when one contains a secret-looking value. Upgrade note: scan roles created from the 0.8.0 IAM policy need `iam:GetRolePolicy` added; without it, roles with inline policies are reported as a partial scan.
+
+### Fixed
+
+- A tag read that fails (throttling, missing permission) no longer makes `codify` remove the resource's real tags: the scan is marked partial and the generated resource leaves its tags unmanaged (`ignore_changes = [tags, tags_all]`) instead of emitting none.
+- `replimap explain` no longer suggests the removed `decisions` and `clone` commands or scan flags that do not exist (`--skip-service`, `--concurrency`, `--timeout`, `iam --generate-policy`).
+
+
+### Security
+
+- Scan cache databases, audit reports, the usage file and error logs under `~/.replimap/` are now created owner-only (0600), in addition to the 0700 directories. User-chosen output paths are untouched.
+
 ## [0.8.0] - 2026-11-30
 
 Minor version: `replimap validate`, `RepliMap.validate()` and the MCP `replimap_validate` tool were removed, and the Python API and MCP server now apply the CLI's plan tiers.
