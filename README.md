@@ -353,7 +353,7 @@ terraform validate
 
 ## 📖 Commands
 
-RepliMap ships 23 commands: the core workflow you use on every account, plus
+RepliMap ships 22 commands: the core workflow you use on every account, plus
 a smaller set of utility commands for configuration and troubleshooting.
 Run `replimap --help` for the grouped list, or `replimap <command> --help`
 for full flags on any command — that's the authoritative reference and the
@@ -373,7 +373,6 @@ source for the [website CLI reference](https://www.replimap.com/docs/cli-referen
 | `replimap deps` | Explore dependencies for a resource (Pro+) |
 | `replimap drift` | Drift detection between Terraform state and AWS (free, experimental) |
 | `replimap drift-offline` | Offline drift detection against a saved scan |
-| `replimap validate` | Validate infrastructure against topology constraints |
 | `replimap audit` | Security & compliance audit (SOC 2 / APRA CPS 234 / RBNZ BS11 / NZISM) |
 | `replimap residency` | Validate data residency compliance for NZ/AU sovereignty |
 | `replimap iam` | Generate least-privilege IAM policies from graph analysis |
@@ -386,7 +385,7 @@ source for the [website CLI reference](https://www.replimap.com/docs/cli-referen
 | `replimap doctor` | Environment health checks |
 | `replimap cache` | Credential cache management |
 | `replimap scan-cache` | Scan result cache management |
-| `replimap license` | License management: `activate <KEY>`, `status`, `usage`, `deactivate`; also `machine-id` and `activate --file <path>` (offline, Sovereign) |
+| `replimap license` | License management: `activate <KEY>`, `refresh` (after a renewal), `status`, `usage`, `deactivate`; also `machine-id` and `activate --file <path>` (offline, Sovereign) |
 | `replimap upgrade` | Upgrade your RepliMap plan |
 | `replimap completion` | Generate shell completion scripts |
 | `replimap explain` | Get detailed information about an error code |
